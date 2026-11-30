@@ -52,6 +52,7 @@ docker compose logs -f keycloak
 ローカルでフロントを開発する場合は、別のターミナルで起動します。
 
 ```bash
+cp front/.env.example front/.env.local
 npm --prefix front run dev
 ```
 
