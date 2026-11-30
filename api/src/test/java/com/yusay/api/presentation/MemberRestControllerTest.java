@@ -15,6 +15,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 
 @WebMvcTest
 @AutoConfigureMockMvc
+@Import(SecurityConfig.class)
 class MemberRestControllerTest {
     @Autowired
     private MockMvcTester mockMvcTester;
