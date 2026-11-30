@@ -1,16 +1,20 @@
 package com.yusay.api.application;
 
 import com.yusay.api.domain.entity.Member;
+import jakarta.annotation.security.PermitAll;
+import org.springframework.security.authorization.method.AuthorizeReturnObject;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @Service
+@PermitAll
 public class MemberApplicationService {
 
     // keycloakの挙動を試すためのダミー実装
     // もう少し認証済みユーザーに応じた取得・認可を試したいときにちゃんと実装する
+    @AuthorizeReturnObject
     public List<Member> list() {
         return List.of(
                 new Member("e02826e1-7278-265d-b2c0-680bdf7cc82b",
