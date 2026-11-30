@@ -94,7 +94,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function signIn() {
     setError(null);
-    await getUserManager().signinRedirect();
+    try {
+      await getUserManager().signinRedirect();
+    } catch {
+      setStatus("unauthenticated");
+      setError("ログインを開始できませんでした。もう一度お試しください。");
+    }
   }
 
   async function signOut() {
