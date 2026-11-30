@@ -40,3 +40,5 @@ jobs:
         working-directory: front
         env:
           NEXT_PUBLIC_API_BASE_URI: http://127.0.0.1:8080
+          NEXT_PUBLIC_OIDC_AUTHORITY: http://localhost:8000/realms/xyz
+          NEXT_PUBLIC_OIDC_CLIENT_ID: xyz
