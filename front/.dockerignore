@@ -1,0 +1,37 @@
+# 依存関係（イメージ内でインストールするためホストのものはコピーしない）
+node_modules/
+
+# Next.js ビルド成果物
+.next/
+out/
+
+# テスト関連
+coverage/
+test-results/
+playwright-report/
+e2e/
+
+# Storybook
+storybook-static/
+
+# 環境変数（機密情報の混入防止）
+.env
+.env*.local
+
+# ログ
+npm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Git 関連ファイル（ビルドコンテキスト削減）
+.git/
+.gitignore
+
+# ドキュメント
+README.md
+
+# TypeScript ビルド情報
+*.tsbuildinfo
