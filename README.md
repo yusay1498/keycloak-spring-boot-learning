@@ -22,8 +22,9 @@ Keycloak と Spring Boot の学習用プロジェクト
 手順 1. API をビルドしてサーバー群を起動
 
 ```bash
+cp front/.env.example .env
 ./mvnw -pl api -am package
-docker compose up -d --build
+docker compose up -d --build api keycloak dbgate
 ```
 
 API の Docker イメージは `api/target` のビルド済み JAR を使用します。API を変更した場合は、再度ビルドしてから `docker compose up -d --build api` を実行してください。
@@ -46,10 +47,23 @@ docker compose logs -f keycloak
 `keycloak/export` には `user01` と `user02` が含まれます。パスワードは export 時点の状態に従います。
 この設定と認証情報はローカル学習用であり、本番環境には使用しないでください。
 
-手順 3. API にアクセス
+手順 3. フロントを起動して API を確認
 
-API の URL は http://localhost:8080 です。Keycloak へのアクセスは http://localhost:8000 に統一してください。API はこの URL を token の issuer として検証し、公開鍵は Compose ネットワーク内の Keycloak から取得します。
-API エンドポイントや認可の設定は今後実装します。
+ローカルでフロントを開発する場合は、別のターミナルで起動します。
+
+```bash
+cp front/.env.example front/.env.local
+npm --prefix front run dev
+```
+
+Docker でフロントを起動する場合は次を実行してください。
+
+```bash
+docker compose up -d --build front
+```
+
+http://localhost:3000 を開き、「Keycloak でログイン」後に「会員一覧を取得」を押してください。フロントは `learning-web` client の Authorization Code + PKCE (S256) でログインし、access token を使って API の `GET /members` を呼び出します。API は `http://localhost:8080`、Keycloak の issuer は `http://localhost:8000/realms/learning` です。ブラウザーでは `localhost` に統一してください。
+ブラウザーから API へ直接アクセスするため、Compose は CORS origin `http://localhost:3000` を許可します。設定値は `front/.env.example` にあり、Compose 用に root の `.env`、ローカル Next.js 用に `front/.env.local` として読み込みます。
 
 終了する場合は以下を実行します。コンテナを削除して新たに起動すると、DB は初期化され、export されていない変更は引き継がれません。
 
