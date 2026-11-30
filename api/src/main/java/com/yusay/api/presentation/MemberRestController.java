@@ -22,7 +22,7 @@ public class MemberRestController {
 
     @GetMapping
     public ResponseEntity<List<Member>> get() {
-        List<Member> members = memberApplicationService.findAll();
+        List<Member> members = memberApplicationService.list();
         return ResponseEntity.ok(members);
     }
 }
