@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Keycloak Learning Frontend
 
-## Getting Started
+Next.js client for the local `learning` realm. It signs in through `learning-web` using Authorization Code + PKCE (S256), then calls the protected `GET /members` API with the access token.
 
-First, run the development server:
+## Run
+
+Start the API and Keycloak with Docker Compose from the repository root. For local frontend development, create the environment file and start Next.js:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp front/.env.example front/.env.local
+npm --prefix front run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and sign in with a user in the `learning` realm. The browser calls the API at `NEXT_PUBLIC_API_BASE_URI`; Spring Security CORS allows the configured frontend origin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To run the frontend in Docker instead:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp front/.env.example .env
+docker compose up -d --build
+```
 
-## Learn More
+Compose passes `NEXT_PUBLIC_*` values as Docker build arguments because Next.js embeds them in the browser bundle at build time.
 
-To learn more about Next.js, take a look at the following resources:
+## Configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`front/.env.example` contains local development values. The same file can be copied to the repository root as `.env` for Compose interpolation. Override these values for another environment:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_API_BASE_URI`: browser-accessible API URL; defaults to `http://localhost:8080`.
+- `NEXT_PUBLIC_OIDC_AUTHORITY`: OIDC issuer; defaults to `http://localhost:8000/realms/learning`.
+- `NEXT_PUBLIC_OIDC_CLIENT_ID`: public client ID; defaults to `learning-web`.
+- `APP_SECURITY_CORS_ALLOWED_ORIGINS`: allowed browser origin for the API; defaults to `http://localhost:3000`.
 
-## Deploy on Vercel
+`NEXT_PUBLIC_*` values are public client configuration. Do not put a client secret in this frontend.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+API requests are sent directly from the browser, so the API CORS filter must allow the frontend origin. For local development, use `http://localhost:3000` consistently; `127.0.0.1` is a different origin.
