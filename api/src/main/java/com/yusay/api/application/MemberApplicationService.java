@@ -11,7 +11,7 @@ public class MemberApplicationService {
 
     // keycloakの挙動を試すためのダミー実装
     // もう少し認証済みユーザーに応じた取得・認可を試したいときにちゃんと実装する
-    public List<Member> findAll() {
+    public List<Member> list() {
         return List.of(
                 new Member("e02826e1-7278-265d-b2c0-680bdf7cc82b",
                         "user01@example.com",
